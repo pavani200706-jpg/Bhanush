@@ -1,0 +1,51 @@
+========================================================
+  FaceAttend — Setup on your laptop (only 3 steps)
+========================================================
+
+You need: a Windows laptop with a webcam, and internet FOR SETUP ONLY.
+(After setup, the app runs fully offline.)
+
+--------------------------------------------------------
+STEP 1 — Install Python (only if you don't have it)
+--------------------------------------------------------
+  • Go to  https://www.python.org/downloads/
+  • Download Python 3.11
+  • Run the installer and TICK the box "Add python.exe to PATH"
+  • Finish install.
+  (If Python is already installed, skip this step.)
+
+--------------------------------------------------------
+STEP 2 — Double-click:  setup.bat
+--------------------------------------------------------
+  • Runs once. Installs everything and downloads the face models.
+  • Takes a few minutes. Wait until it says "Setup complete!".
+  • Needs internet for this step only.
+
+--------------------------------------------------------
+STEP 3 — Double-click:  run.bat
+--------------------------------------------------------
+  • Starts the app. Your browser opens at  http://localhost:8000
+  • Click "Allow" when the browser asks for camera permission.
+  • Done!  Keep the little black window open while using the app.
+    (Close that window to stop the app.)
+
+========================================================
+  How to use it
+========================================================
+  1. "Enroll student" tab -> type name + roll -> "Capture & enroll"
+     (do this once per student, looking at the camera).
+  2. "Attendance" tab -> face the camera -> "Mark attendance".
+     Tick "Auto-scan" to mark people continuously.
+  3. "Records" tab -> see today's attendance -> "Export CSV".
+
+  Anti-spoof demo: hold a PHOTO of a face to the camera -> it says
+  "Spoof detected" and refuses to mark it. (Only if liveness shows ON
+  in the top-right status bar.)
+
+========================================================
+  If something goes wrong
+========================================================
+  • "Python not found" -> reinstall Python and TICK "Add to PATH".
+  • Camera not working -> click the camera icon in the browser address
+    bar and Allow. Make sure no other app is using the webcam.
+  • Everything is in this one folder. To move it, copy the whole folder.

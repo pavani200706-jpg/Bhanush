@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FaceAttend — AI Attendance System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+<div class="app">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M3 8V5.5A2.5 2.5 0 0 1 5.5 3H8M16 3h2.5A2.5 2.5 0 0 1 21 5.5V8M21 16v2.5a2.5 2.5 0 0 1-2.5 2.5H16M8 21H5.5A2.5 2.5 0 0 1 3 18.5V16"/>
+          <circle cx="9" cy="11" r="1.1" fill="currentColor" stroke="none"/>
+          <circle cx="15" cy="11" r="1.1" fill="currentColor" stroke="none"/>
+          <path d="M9 15c.9.8 1.9 1.2 3 1.2s2.1-.4 3-1.2"/>
+        </svg>
+      </span>
+      <div class="brand-txt">
+        <b>FaceAttend</b>
+        <span>AI Attendance System</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-item active" data-page="attend">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+        <span>Attendance</span>
+      </button>
+      <button class="nav-item" data-page="enroll">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.9-3.2 3.3-4.8 6-4.8s5.1 1.6 6 4.8"/><path d="M18 8h4M20 6v4"/></svg>
+        <span>Enrollment</span>
+      </button>
+      <button class="nav-item" data-page="records">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg>
+        <span>Records</span>
+      </button>
+    </nav>
+
+    <button class="nav-item settings" data-page="settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 9 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 9a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>
+      <span>Settings</span>
+    </button>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main class="main">
+
+    <!-- ---------- ATTENDANCE ---------- -->
+    <section class="page active" id="page-attend">
+      <header class="page-head">
+        <div>
+          <h1>Attendance</h1>
+          <p>Monitor real-time attendance with AI face recognition</p>
+        </div>
+        <div class="pill" id="todayPill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+          <span id="todayDate">—</span>
+        </div>
+      </header>
+
+      <div class="grid-attend">
+        <!-- live recognition -->
+        <div class="card">
+          <div class="card-head">
+            <h3>Live Recognition</h3>
+            <span class="live-dot" id="liveState"><i></i>Active</span>
+          </div>
+          <div class="video-box">
+            <video id="video" autoplay playsinline muted></video>
+            <canvas id="canvas" hidden></canvas>
+            <div class="brackets"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+            <div class="cam-off" id="camOff" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M15 10.5V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-3.5l7 4.5V6z"/><path d="M2 2l20 20"/></svg>
+              <p>No camera detected</p>
+              <span>Upload a photo below to test recognition</span>
+            </div>
+          </div>
+          <label class="upload-row" id="uploadWrap" hidden>
+            <input type="file" id="fileInput" accept="image/*" hidden />
+            <span class="btn-ghost">Choose image</span>
+            <em id="fileName">no file chosen</em>
+          </label>
+
+          <div class="result-row" id="resultRow">
+            <span class="r-ico" id="rIco">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+            <div class="r-txt">
+              <b id="rName">Ready to scan</b>
+              <span id="rSub">Position a face in the frame</span>
+            </div>
+            <div class="r-right">
+              <b id="rTime"></b>
+              <span id="rStatus"></span>
+            </div>
+          </div>
+
+          <div class="cta-row">
+            <button class="btn-primary" id="btnScan">Mark attendance</button>
+            <label class="auto"><input type="checkbox" id="autoScan" /> Auto-scan</label>
+          </div>
+        </div>
+
+        <!-- right column -->
+        <div class="col-right">
+          <div class="card">
+            <div class="card-head"><h3>Today's Overview</h3></div>
+            <div class="stats3">
+              <div class="stat">
+                <span class="chip green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c1-3.4 3.7-5 7-5s6 1.6 7 5"/></svg></span>
+                <p>Present</p><b id="stPresent">0</b><i class="bar green"></i>
+              </div>
+              <div class="stat">
+                <span class="chip amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 13.5A8 8 0 1 1 10.5 4a6.5 6.5 0 0 0 9.5 9.5z"/></svg></span>
+                <p>Late</p><b id="stLate">0</b><i class="bar amber"></i>
+              </div>
+              <div class="stat">
+                <span class="chip red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg></span>
+                <p>Absent</p><b id="stAbsent">0</b><i class="bar red"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="card banner">
+            <span class="banner-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="11" r="2.6"/><path d="M8 17c.9-1.6 2.3-2.4 4-2.4s3.1.8 4 2.4"/></svg>
+              <i class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i>
+            </span>
+            <div>
+              <p class="b-t">AI-Powered</p>
+              <p class="b-h">Face Recognition</p>
+              <p class="b-s">Fast &nbsp;·&nbsp; Accurate &nbsp;·&nbsp; Secure</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- ENROLLMENT ---------- -->
+    <section class="page" id="page-enroll">
+      <header class="page-head">
+        <div>
+          <h1>Enrollment</h1>
+          <p>Add new students using face recognition</p>
+        </div>
+        <button class="btn-primary sm" id="btnNew">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          New Student
+        </button>
+      </header>
+
+      <div class="grid-enroll">
+        <div class="card">
+          <div class="card-head"><h3>Capture Face</h3></div>
+          <div class="video-box oval">
+            <video id="video2" autoplay playsinline muted></video>
+            <div class="oval-guide"></div>
+            <div class="cam-off" id="camOff2" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M15 10.5V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-3.5l7 4.5V6z"/><path d="M2 2l20 20"/></svg>
+              <p>No camera detected</p>
+              <span>Upload a photo instead</span>
+            </div>
+          </div>
+          <label class="upload-row" id="uploadWrap2" hidden>
+            <input type="file" id="fileInput2" accept="image/*" hidden />
+            <span class="btn-ghost">Choose image</span>
+            <em id="fileName2">no file chosen</em>
+          </label>
+          <p class="cap-status" id="capStatus">Ready to capture</p>
+          <div class="progress"><i id="capBar"></i></div>
+          <p class="hint">Make sure the face is clear and well-lit</p>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Student Details</h3></div>
+          <form id="enrollForm" autocomplete="off">
+            <label class="fld">Full Name
+              <input type="text" id="enName" placeholder="e.g. Ananya Sharma" required />
+            </label>
+            <label class="fld">Roll Number
+              <input type="text" id="enRoll" placeholder="e.g. 21IT045" required />
+            </label>
+            <label class="fld">Department
+              <select id="enDept">
+                <option>Computer Science</option>
+                <option>Information Technology</option>
+                <option>Electronics</option>
+                <option>Mechanical</option>
+                <option>Civil</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label class="fld">Year
+              <select id="enYear">
+                <option>1st Year</option><option>2nd Year</option>
+                <option selected>3rd Year</option><option>4th Year</option>
+              </select>
+            </label>
+            <button type="submit" class="btn-primary full" id="btnSave">Save</button>
+            <p class="form-msg" id="enrollMsg"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- RECORDS ---------- -->
+    <section class="page" id="page-records">
+      <header class="page-head">
+        <div>
+          <h1>Records</h1>
+          <p>View and manage attendance records</p>
+        </div>
+        <div class="head-tools">
+          <select class="pill select" id="deptFilter"><option value="">All Departments</option></select>
+          <a class="pill" href="/api/attendance/export" title="Export CSV">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>
+            <span>Export</span>
+          </a>
+        </div>
+      </header>
+
+      <div class="stats4">
+        <div class="card sc">
+          <span class="chip blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span>
+          <div><p>Sessions</p><b id="rcSessions">0</b></div>
+        </div>
+        <div class="card sc">
+          <span class="chip green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M16 9.5 10.8 15 8 12.3"/></svg></span>
+          <div><p>Avg. Attendance</p><b id="rcAvg">0%</b></div>
+        </div>
+        <div class="card sc">
+          <span class="chip amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c1-3.4 3.7-5 7-5s6 1.6 7 5"/></svg></span>
+          <div><p>Present</p><b id="rcPresent">0</b></div>
+        </div>
+        <div class="card sc">
+          <span class="chip red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg></span>
+          <div><p>Absent</p><b id="rcAbsent">0</b></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Recent Records</h3></div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>Date</th><th>Session</th><th>Department</th><th>Present</th><th>Absent</th><th>Action</th></tr></thead>
+            <tbody id="recBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <div class="card-head"><h3>Enrolled Students</h3><span class="muted" id="stuCount"></span></div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>Name</th><th>Roll</th><th>Department</th><th>Year</th><th>Action</th></tr></thead>
+            <tbody id="stuBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- SETTINGS ---------- -->
+    <section class="page" id="page-settings">
+      <header class="page-head">
+        <div><h1>Settings</h1><p>System status and configuration</p></div>
+      </header>
+      <div class="card">
+        <div class="card-head"><h3>System</h3></div>
+        <div class="kv" id="sysInfo"></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>

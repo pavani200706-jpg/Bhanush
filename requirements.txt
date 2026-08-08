@@ -1,0 +1,12 @@
+# FaceAttend backend dependencies
+# Install:  pip install -r requirements.txt
+# For a Windows GPU, replace onnxruntime with onnxruntime-directml
+
+fastapi
+uvicorn[standard]
+insightface
+onnxruntime
+numpy
+opencv-python
+pillow
+python-multipart
